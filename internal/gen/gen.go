@@ -41,6 +41,9 @@ func (g *Generator) Record(s *schema.Schema) (map[string]any, error) {
 
 // Records builds count fixture records in schema field order.
 func (g *Generator) Records(s *schema.Schema, count int) ([]map[string]any, error) {
+	if count < 0 {
+		return nil, fmt.Errorf("count must be zero or more, got %d", count)
+	}
 	out := make([]map[string]any, 0, count)
 	for i := 0; i < count; i++ {
 		rec, err := g.Record(s)
